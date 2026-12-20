@@ -1,0 +1,40 @@
+{
+  "java": [
+    {
+      "versao": "21.0.13+9",
+      "plataforma": "linux-x64",
+      "url": "https://github.com/adoptium/temurin21-binaries/releases/download/jdk-21.0.13%2B9/OpenJDK21U-jre_x64_linux_hotspot_21.0.13_9.tar.gz",
+      "sha256": "a535a1df9c6284d9618872984e026ae0352d1f7e9e0605425c0e6114f47351dd",
+      "tamanho": 52181297,
+      "raiz": "jdk-21.0.13+9-jre"
+    },
+    {
+      "versao": "21.0.13+9",
+      "plataforma": "linux-arm64",
+      "url": "https://github.com/adoptium/temurin21-binaries/releases/download/jdk-21.0.13%2B9/OpenJDK21U-jre_aarch64_linux_hotspot_21.0.13_9.tar.gz",
+      "sha256": "b1734db7ade49c3f6acc6ae06233b8c2dd90e3e2f00f67000ae1c972aaa64d8c",
+      "raiz": "jdk-21.0.13+9-jre"
+    },
+    {
+      "versao": "21.0.13+9",
+      "plataforma": "darwin-x64",
+      "url": "https://github.com/adoptium/temurin21-binaries/releases/download/jdk-21.0.13%2B9/OpenJDK21U-jre_x64_mac_hotspot_21.0.13_9.tar.gz",
+      "sha256": "c909674b1c10c261b9a3fb7e9c0efebd303e33f88a4fe84be7135b5e2d711f89",
+      "raiz": "jdk-21.0.13+9-jre/Contents/Home"
+    },
+    {
+      "versao": "21.0.13+9",
+      "plataforma": "darwin-arm64",
+      "url": "https://github.com/adoptium/temurin21-binaries/releases/download/jdk-21.0.13%2B9/OpenJDK21U-jre_aarch64_mac_hotspot_21.0.13_9.tar.gz",
+      "sha256": "225bab0a09491ef06835488cd942f5d2befa9a0410a2484f0c8bbcf7506ec09a",
+      "raiz": "jdk-21.0.13+9-jre/Contents/Home"
+    },
+    {
+      "versao": "21.0.13+9",
+      "plataforma": "win-x64",
+      "url": "https://github.com/adoptium/temurin21-binaries/releases/download/jdk-21.0.13%2B9/OpenJDK21U-jre_x64_windows_hotspot_21.0.13_9.zip",
+      "sha256": "2332c0b4cff6bed722da3567c91d5e47568bcba863fa4945d0a8d6fc76158628",
+      "raiz": "jdk-21.0.13+9-jre"
+    }
+  ]
+}

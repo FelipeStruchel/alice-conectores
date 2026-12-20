@@ -1,0 +1,29 @@
+{
+  "id": "grafo",
+  "titulo": "Memória em grafo",
+  "versao": "5.26.35",
+  "contrato": "alice.grafo/1",
+  "fonte": "neo4j.com (Neo4j Community Edition, GPLv3)",
+  "descricao": "Guarda o que vale agora e o que valia antes. O banco roda neste computador; cada conversa passa pelo Gemini na nuvem para virar fatos.",
+  "neo4j": "5.26.35",
+  "runtime": {"tipo": "java", "versao": "21"},
+  "requisitos": {"placa": "nao", "disco_gb": 1},
+  "portas": {"porta": 7474, "bolt": 7687},
+  "segredos": ["senha"],
+  "arquivos": [
+    {
+      "caminho": "{dados}/conf/neo4j.conf",
+      "conteudo": "# Escrito pela Alice a cada vez que o grafo sobe. Mudanças aqui somem.\nserver.directories.data={dados}/data\nserver.directories.logs={dados}/logs\nserver.directories.run={dados}/run\nserver.directories.import={dados}/import\nserver.default_listen_address=127.0.0.1\nserver.bolt.listen_address=127.0.0.1:{porta.bolt}\nserver.http.listen_address=127.0.0.1:{porta}\nserver.https.enabled=false\nserver.memory.heap.initial_size=256m\nserver.memory.heap.max_size=1g\nserver.memory.pagecache.size=256m\ndbms.usage_report.enabled=false\ndbms.security.auth_enabled=true\n"
+    }
+  ],
+  "primeira_vez": [
+    ["{java}", "-cp", "{pasta}/lib/*", "org.neo4j.server.startup.Neo4jAdminBoot", "dbms", "set-initial-password", "{segredo.senha}"]
+  ],
+  "execucao": {
+    "comando": ["{java}", "-cp", "{pasta}/lib/*", "org.neo4j.server.startup.Neo4jBoot", "console"],
+    "ambiente": {"NEO4J_HOME": "{pasta}", "NEO4J_CONF": "{dados}/conf", "JAVA_HOME": "{java_home}"}
+  },
+  "saude": {"http": "/", "token": false},
+  "espera_segundos": 120,
+  "alice_minima": "0.1.0"
+}
