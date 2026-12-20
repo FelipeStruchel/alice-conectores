@@ -1,0 +1,106 @@
+name: Catálogo
+
+# Em todo PR: cada manifesto confere (alice-catalogo montar, com o validador do próprio núcleo), os hashes do
+# grafo batem com os pacotes da Neo4j, e o grafo instala e sobe numa máquina limpa nos três sistemas, pelo
+# instalador da Alice, a partir de uma cópia deste catálogo assinada com uma chave descartável.
+# Na main: monta e assina o catalogo.json com a chave do catálogo (segredo ALICE_CATALOGO_CHAVE_PRIVADA).
+
+on:
+  pull_request:
+    branches: [main]
+  push:
+    branches: [main]
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: catalogo-${{ github.ref }}
+  cancel-in-progress: true
+
+env:
+  # O núcleo da Alice que valida e instala. Volta para main quando o PR das peças (etapa 7b) entrar no alice.
+  ALICE_REF: claude/project-thread-sysawo
+
+jobs:
+  conferir:
+    name: manifestos e hashes
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+      - uses: actions/setup-python@6d4fd22b20465ccc0f7354476588e8df7c9ca0e0 # v7.1.0
+        with:
+          python-version: "3.13"
+      - name: Núcleo da Alice
+        run: python -m pip install "alice @ https://github.com/FelipeStruchel/alice/archive/$ALICE_REF.tar.gz"
+      - name: Hashes do grafo batem com os pacotes da Neo4j
+        run: python ferramentas/fixar_grafo.py --conferir
+      - name: Montar (sem assinar)
+        run: alice-catalogo montar .
+
+  grafo:
+    name: grafo numa máquina limpa (${{ matrix.os }})
+    needs: conferir
+    runs-on: ${{ matrix.os }}
+    timeout-minutes: 30
+    strategy:
+      fail-fast: false
+      matrix:
+        os: [ubuntu-latest, windows-latest, macos-latest]
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+      - name: Alice (Linux e Mac)
+        if: runner.os != 'Windows'
+        run: |
+          curl -fsSL -o /tmp/alice.tar.gz "https://github.com/FelipeStruchel/alice/archive/$ALICE_REF.tar.gz"
+          mkdir /tmp/alice && tar -xzf /tmp/alice.tar.gz -C /tmp/alice --strip-components 1
+          sh /tmp/alice/instalar/instalar.sh /tmp/alice
+          "$HOME/.alice/runtimes/uv/"*/uv pip install --python "$HOME/.alice/nucleo/bin/python" neo4j psutil
+          "$HOME/.alice/nucleo/bin/python" ferramentas/conferir_grafo.py
+      - name: Alice (Windows)
+        if: runner.os == 'Windows'
+        shell: powershell
+        run: |
+          $z = "$env:RUNNER_TEMP\alice.zip"
+          Invoke-WebRequest "https://github.com/FelipeStruchel/alice/archive/$env:ALICE_REF.zip" -OutFile $z
+          Expand-Archive $z "$env:RUNNER_TEMP\alice-x"
+          $fonte = (Get-ChildItem "$env:RUNNER_TEMP\alice-x")[0].FullName
+          & "$fonte\instalar\instalar.ps1" $fonte
+          $uv = (Get-ChildItem "$env:USERPROFILE\.alice\runtimes\uv" -Recurse -Filter uv.exe)[0].FullName
+          & $uv pip install --python "$env:USERPROFILE\.alice\nucleo\Scripts\python.exe" neo4j psutil
+          & "$env:USERPROFILE\.alice\nucleo\Scripts\python.exe" ferramentas\conferir_grafo.py
+          if ($LASTEXITCODE -ne 0) { throw "a conferência do grafo falhou" }
+
+  assinar:
+    name: montar e assinar
+    if: github.event_name == 'push' && github.ref == 'refs/heads/main'
+    needs: [conferir, grafo]
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    permissions:
+      contents: write
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+      - uses: actions/setup-python@6d4fd22b20465ccc0f7354476588e8df7c9ca0e0 # v7.1.0
+        with:
+          python-version: "3.13"
+      - name: Núcleo da Alice
+        run: python -m pip install "alice @ https://github.com/FelipeStruchel/alice/archive/$ALICE_REF.tar.gz"
+      - name: Montar e assinar
+        env:
+          ALICE_CATALOGO_CHAVE_PRIVADA: ${{ secrets.ALICE_CATALOGO_CHAVE_PRIVADA }}
+        run: |
+          if [ -z "$ALICE_CATALOGO_CHAVE_PRIVADA" ]; then echo "falta o segredo ALICE_CATALOGO_CHAVE_PRIVADA"; exit 1; fi
+          alice-catalogo montar .
+          ALICE_CATALOGO_CHAVES=$(python -c "import os; from alice_pecas.catalogo import publica_de; print(publica_de(os.environ['ALICE_CATALOGO_CHAVE_PRIVADA']))") \
+            alice-catalogo conferir .
+      - name: Publicar na main
+        run: |
+          git config user.name "alice-catalogo"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add catalogo.json catalogo.json.sig
+          git diff --cached --quiet && { echo "catálogo sem mudança"; exit 0; }
+          git commit -m "chore(catalogo): montar e assinar [skip ci]"
+          git push

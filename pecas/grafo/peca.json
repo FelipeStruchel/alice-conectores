@@ -1,0 +1,97 @@
+{
+  "id": "grafo",
+  "titulo": "Memória em grafo",
+  "versao": "5.26.35",
+  "contrato": "alice.grafo/1",
+  "fonte": "neo4j.com (Neo4j Community Edition, GPLv3)",
+  "descricao": "Guarda o que vale agora e o que valia antes. O banco roda neste computador; cada conversa passa pelo Gemini na nuvem para virar fatos.",
+  "pacotes": [
+    {
+      "plataforma": "linux-x64",
+      "url": "https://dist.neo4j.org/neo4j-community-5.26.35-unix.tar.gz",
+      "sha256": "974b2233bcfe9e7527dbe9aa2e4e5bb648f84156af55d8e986b946dcbb07822b",
+      "tamanho": 139818853,
+      "raiz": "neo4j-community-5.26.35"
+    },
+    {
+      "plataforma": "linux-arm64",
+      "url": "https://dist.neo4j.org/neo4j-community-5.26.35-unix.tar.gz",
+      "sha256": "974b2233bcfe9e7527dbe9aa2e4e5bb648f84156af55d8e986b946dcbb07822b",
+      "tamanho": 139818853,
+      "raiz": "neo4j-community-5.26.35"
+    },
+    {
+      "plataforma": "darwin-x64",
+      "url": "https://dist.neo4j.org/neo4j-community-5.26.35-unix.tar.gz",
+      "sha256": "974b2233bcfe9e7527dbe9aa2e4e5bb648f84156af55d8e986b946dcbb07822b",
+      "tamanho": 139818853,
+      "raiz": "neo4j-community-5.26.35"
+    },
+    {
+      "plataforma": "darwin-arm64",
+      "url": "https://dist.neo4j.org/neo4j-community-5.26.35-unix.tar.gz",
+      "sha256": "974b2233bcfe9e7527dbe9aa2e4e5bb648f84156af55d8e986b946dcbb07822b",
+      "tamanho": 139818853,
+      "raiz": "neo4j-community-5.26.35"
+    },
+    {
+      "plataforma": "win-x64",
+      "url": "https://dist.neo4j.org/neo4j-community-5.26.35-windows.zip",
+      "sha256": "7ccdce8ea5ff70e424afc33f9595180d4d6853c54dd1d38ff11e4479a114d867",
+      "tamanho": 140213903,
+      "raiz": "neo4j-community-5.26.35"
+    }
+  ],
+  "runtime": {
+    "tipo": "java",
+    "versao": "21"
+  },
+  "requisitos": {
+    "placa": "nao",
+    "disco_gb": 1
+  },
+  "portas": {
+    "porta": 7474,
+    "bolt": 7687
+  },
+  "segredos": [
+    "senha"
+  ],
+  "arquivos": [
+    {
+      "caminho": "{dados}/conf/neo4j.conf",
+      "conteudo": "# Escrito pela Alice a cada vez que o grafo sobe. Mudanças aqui somem.\nserver.directories.data={dados}/data\nserver.directories.logs={dados}/logs\nserver.directories.run={dados}/run\nserver.directories.import={dados}/import\nserver.default_listen_address=127.0.0.1\nserver.bolt.listen_address=127.0.0.1:{porta.bolt}\nserver.http.listen_address=127.0.0.1:{porta}\nserver.https.enabled=false\nserver.memory.heap.initial_size=256m\nserver.memory.heap.max_size=1g\nserver.memory.pagecache.size=256m\ndbms.usage_report.enabled=false\ndbms.security.auth_enabled=true\n"
+    }
+  ],
+  "primeira_vez": [
+    [
+      "{java}",
+      "-cp",
+      "{pasta}/lib/*",
+      "org.neo4j.server.startup.Neo4jAdminBoot",
+      "dbms",
+      "set-initial-password",
+      "{segredo.senha}"
+    ]
+  ],
+  "execucao": {
+    "comando": [
+      "{java}",
+      "-cp",
+      "{pasta}/lib/*",
+      "org.neo4j.server.startup.Neo4jBoot",
+      "console"
+    ],
+    "ambiente": {
+      "NEO4J_HOME": "{pasta}",
+      "NEO4J_CONF": "{dados}/conf",
+      "JAVA_HOME": "{java_home}"
+    }
+  },
+  "saude": {
+    "http": "/",
+    "token": false
+  },
+  "espera_segundos": 120,
+  "alice_minima": "0.1.0"
+}
