@@ -20,8 +20,8 @@ concurrency:
   cancel-in-progress: true
 
 env:
-  # O núcleo da Alice que valida e instala. Volta para main quando o PR das peças (etapa 7b) entrar no alice.
-  ALICE_REF: claude/project-thread-sysawo
+  # O núcleo da Alice que valida e instala.
+  ALICE_REF: main
 
 jobs:
   conferir:
