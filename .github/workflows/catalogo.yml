@@ -37,6 +37,8 @@ jobs:
         run: python -m pip install "alice @ https://github.com/FelipeStruchel/alice/archive/$ALICE_REF.tar.gz"
       - name: Hashes do grafo batem com os pacotes da Neo4j
         run: python ferramentas/fixar_grafo.py --conferir
+      - name: Pacotes das outras peças batem com os releases
+        run: python ferramentas/conferir_pacotes.py
       - name: Montar (sem assinar)
         run: alice-catalogo montar .
 

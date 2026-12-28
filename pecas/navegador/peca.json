@@ -1,0 +1,57 @@
+{
+  "id": "navegador",
+  "titulo": "Navegador da Alice",
+  "versao": "1.1.0",
+  "contrato": "alice.navegador/1",
+  "fonte": "github.com/FelipeStruchel/alice-navegador",
+  "descricao": "Deixa a Alice usar sites por você, num Chrome com perfil próprio, com o seu sim antes do que importa. Usa o Chrome que você já tem.",
+  "pacotes": [
+    {
+      "plataforma": "todas",
+      "url": "https://github.com/FelipeStruchel/alice-navegador/releases/download/v1.1.0/alice-navegador-1.1.0.tar.gz",
+      "sha256": "6b0f3d86847c838413a77027ee368a4d61efa73c0e7fa8f46ef3d1785ff3b72f",
+      "tamanho": 59267,
+      "raiz": "alice-navegador-1.1.0"
+    }
+  ],
+  "runtime": {
+    "tipo": "node",
+    "versao": "24"
+  },
+  "sob_demanda": true,
+  "portas": {
+    "porta": 9333,
+    "controle": 7421,
+    "mcp": 7422
+  },
+  "preparar": [
+    [
+      "{npm}",
+      "ci",
+      "--omit=dev",
+      "--ignore-scripts",
+      "--no-audit",
+      "--no-fund"
+    ]
+  ],
+  "execucao": {
+    "comando": [
+      "{node}",
+      "{pasta}/src/servidor.ts",
+      "--http"
+    ],
+    "ambiente": {
+      "ALICE_NAV_CONFIG": "{dados}",
+      "ALICE_NAV_PERFIL": "{dados}/perfil",
+      "ALICE_NAV_PORTA": "{porta}",
+      "ALICE_NAV_CONTROLE": "{porta.controle}",
+      "ALICE_NAV_MCP_HTTP": "{porta.mcp}"
+    }
+  },
+  "saude": {
+    "tcp": true,
+    "porta": "controle"
+  },
+  "espera_segundos": 30,
+  "alice_minima": "0.1.0"
+}
