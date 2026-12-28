@@ -1,0 +1,60 @@
+{
+  "id": "whatsapp",
+  "titulo": "WhatsApp da Alice",
+  "versao": "0.2.0",
+  "contrato": "alice.whatsapp/1",
+  "fonte": "github.com/FelipeStruchel/alice",
+  "descricao": "Liga a Alice ao seu WhatsApp como mais um aparelho vinculado. Ela lê só as conversas que você ligar, e nada sai em seu nome sem o seu sim.",
+  "pacotes": [
+    {
+      "plataforma": "todas",
+      "url": "https://github.com/FelipeStruchel/alice/releases/download/whatsapp-v0.2.0/alice-whatsapp-0.2.0.tar.gz",
+      "sha256": "c501f2e154ee48e01e6a8644c326fa8418f1662280b2624da97ee57c74505573",
+      "tamanho": 19344,
+      "raiz": "alice-whatsapp-0.2.0"
+    }
+  ],
+  "runtime": {
+    "tipo": "node",
+    "versao": "24"
+  },
+  "sob_demanda": true,
+  "portas": {
+    "porta": 8767
+  },
+  "config": {
+    "numero": {
+      "padrao": ""
+    },
+    "aparelho": {
+      "padrao": "Alice · PC de casa"
+    }
+  },
+  "preparar": [
+    [
+      "{npm}",
+      "ci",
+      "--omit=dev",
+      "--ignore-scripts",
+      "--no-audit",
+      "--no-fund"
+    ]
+  ],
+  "execucao": {
+    "comando": [
+      "{node}",
+      "{pasta}/index.js"
+    ],
+    "ambiente": {
+      "ALICE_WHATSAPP_PORTA": "{porta}",
+      "ALICE_WHATSAPP_TOKEN": "{token_arquivo}",
+      "ALICE_WHATSAPP_NUMERO": "{config.numero}",
+      "ALICE_WHATSAPP_APARELHO": "{config.aparelho}"
+    }
+  },
+  "saude": {
+    "http": "/saude"
+  },
+  "espera_segundos": 60,
+  "alice_minima": "0.1.0"
+}
