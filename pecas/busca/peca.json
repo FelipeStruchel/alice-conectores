@@ -1,0 +1,185 @@
+{
+  "id": "busca",
+  "titulo": "Busca por sentido",
+  "versao": "1.0.0",
+  "contrato": "alice.busca/1",
+  "fonte": "github.com/FelipeStruchel/alice-busca",
+  "descricao": "Acha lembranças pelo sentido, não só pelas palavras. Roda na placa de vídeo, no chip da Apple ou no processador; nada sai do computador.",
+  "pacotes": [
+    {
+      "plataforma": "todas",
+      "url": "https://github.com/FelipeStruchel/alice-busca/releases/download/v1.0.0/alice_busca-1.0.0-py3-none-any.whl",
+      "sha256": "6fc0fdb0f1fc6dce5f9866fa575584bd63203615df1979c4c930595142d1e774"
+    }
+  ],
+  "runtime": {
+    "tipo": "python",
+    "versao": "3.13"
+  },
+  "requisitos_python": [
+    {
+      "plataforma": "darwin-arm64",
+      "variante": "placa",
+      "url": "https://github.com/FelipeStruchel/alice-busca/releases/download/v1.0.0/requisitos-darwin-arm64-placa.txt",
+      "sha256": "1e1dd379a1a7526ae8b9a0ab4dfa15ab4f7c8f9354ca1229000979b90a1111fb"
+    },
+    {
+      "plataforma": "darwin-arm64",
+      "variante": "processador",
+      "url": "https://github.com/FelipeStruchel/alice-busca/releases/download/v1.0.0/requisitos-darwin-arm64-processador.txt",
+      "sha256": "1e1dd379a1a7526ae8b9a0ab4dfa15ab4f7c8f9354ca1229000979b90a1111fb"
+    },
+    {
+      "plataforma": "linux-arm64",
+      "variante": "processador",
+      "url": "https://github.com/FelipeStruchel/alice-busca/releases/download/v1.0.0/requisitos-linux-arm64-processador.txt",
+      "sha256": "0b23d23dc19a54f7e6e28ecf4476064cd230b7cc4ecc5f95ffba9ec910fde8c0"
+    },
+    {
+      "plataforma": "linux-x64",
+      "variante": "placa",
+      "url": "https://github.com/FelipeStruchel/alice-busca/releases/download/v1.0.0/requisitos-linux-x64-placa.txt",
+      "sha256": "f532501b38942a23a9c9996a174f5dc5b7f0039098b33acc55bd6205ec7dac8b"
+    },
+    {
+      "plataforma": "linux-x64",
+      "variante": "processador",
+      "url": "https://github.com/FelipeStruchel/alice-busca/releases/download/v1.0.0/requisitos-linux-x64-processador.txt",
+      "sha256": "0b23d23dc19a54f7e6e28ecf4476064cd230b7cc4ecc5f95ffba9ec910fde8c0"
+    },
+    {
+      "plataforma": "win-x64",
+      "variante": "placa",
+      "url": "https://github.com/FelipeStruchel/alice-busca/releases/download/v1.0.0/requisitos-win-x64-placa.txt",
+      "sha256": "1d196b87ef2dae443f73815d7d73ccf6b3f7bdcb58dee81fca7d450f168357b2"
+    },
+    {
+      "plataforma": "win-x64",
+      "variante": "processador",
+      "url": "https://github.com/FelipeStruchel/alice-busca/releases/download/v1.0.0/requisitos-win-x64-processador.txt",
+      "sha256": "7b66662845b7e83e6d1f7ebd87ad2539e54d4c4dd6fcbcdd4822222adead4874"
+    }
+  ],
+  "baixar": [
+    {
+      "nome": "Qwen3-Embedding-0.6B",
+      "origem": "huggingface",
+      "repo": "Qwen/Qwen3-Embedding-0.6B",
+      "revisao": "97b0c614be4d77ee51c0cef4e5f07c00f9eb65b3",
+      "arquivos": [
+        {
+          "caminho": "config.json",
+          "sha256": "b5bf1f51fc45be473a54718cef92448d90a1be001bf9b9a44b8c7f10a19feaa9",
+          "tamanho": 727
+        },
+        {
+          "caminho": "merges.txt",
+          "sha256": "8831e4f1a044471340f7c0a83d7bd71306a5b867e95fd870f74d0c5308a904d5",
+          "tamanho": 1671853
+        },
+        {
+          "caminho": "model.safetensors",
+          "sha256": "0437e45c94563b09e13cb7a64478fc406947a93cb34a7e05870fc8dcd48e23fd",
+          "tamanho": 1191586416
+        },
+        {
+          "caminho": "tokenizer.json",
+          "sha256": "def76fb086971c7867b829c23a26261e38d9d74e02139253b38aeb9df8b4b50a",
+          "tamanho": 11423705
+        },
+        {
+          "caminho": "tokenizer_config.json",
+          "sha256": "253153d0738ceb4c668d2eff957714dd2bea0b56de772a9fdccd96cbf517e6a0",
+          "tamanho": 9706
+        },
+        {
+          "caminho": "vocab.json",
+          "sha256": "ca10d7e9fb3ed18575dd1e277a2579c16d108e32f27439684afa0e10b1440910",
+          "tamanho": 2776833
+        }
+      ]
+    },
+    {
+      "nome": "bge-reranker-v2-m3",
+      "origem": "huggingface",
+      "repo": "BAAI/bge-reranker-v2-m3",
+      "revisao": "953dc6f6f85a1b2dbfca4c34a2796e7dde08d41e",
+      "arquivos": [
+        {
+          "caminho": "config.json",
+          "sha256": "13dcd6c31d9fec9d1d8e158702072f62d7fa7d312a64b9fe057bec9a08cfe41a",
+          "tamanho": 795
+        },
+        {
+          "caminho": "model.safetensors",
+          "sha256": "d9e3e081faff1eefb84019509b2f5558fd74c1a05a2c7db22f74174fcedb5286",
+          "tamanho": 2271071852
+        },
+        {
+          "caminho": "sentencepiece.bpe.model",
+          "sha256": "cfc8146abe2a0488e9e2a0c56de7952f7c11ab059eca145a0a727afce0db2865",
+          "tamanho": 5069051
+        },
+        {
+          "caminho": "special_tokens_map.json",
+          "sha256": "8c785abebea9ae3257b61681b4e6fd8365ceafde980c21970d001e834cf10835",
+          "tamanho": 964
+        },
+        {
+          "caminho": "tokenizer.json",
+          "sha256": "69564b696052886ed0ac63fa393e928384e0f8caada38c1f4864a9bfbf379c15",
+          "tamanho": 17098273
+        },
+        {
+          "caminho": "tokenizer_config.json",
+          "sha256": "7e4c1cc848840aeccdd763458c18dd525eb0f795c992e00ebe9c28554e7db2d4",
+          "tamanho": 1173
+        }
+      ]
+    }
+  ],
+  "requisitos": {
+    "placa": "opcional",
+    "disco_gb": 4
+  },
+  "portas": {
+    "porta": 8765
+  },
+  "execucao": {
+    "comando": [
+      "{python}",
+      "-m",
+      "alice_busca",
+      "--porta",
+      "{porta}",
+      "--token-arquivo",
+      "{token_arquivo}",
+      "--embedding",
+      "{modelo.Qwen3-Embedding-0.6B}",
+      "--rerank",
+      "{modelo.bge-reranker-v2-m3}",
+      "--onde",
+      "{config.onde}"
+    ],
+    "ambiente": {
+      "HF_HUB_OFFLINE": "1",
+      "TRANSFORMERS_OFFLINE": "1",
+      "TOKENIZERS_PARALLELISM": "false"
+    }
+  },
+  "saude": {
+    "http": "/saude"
+  },
+  "espera_segundos": 180,
+  "config": {
+    "onde": {
+      "padrao": "auto",
+      "opcoes": [
+        "auto",
+        "placa",
+        "processador"
+      ]
+    }
+  },
+  "alice_minima": "0.1.0"
+}

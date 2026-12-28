@@ -38,6 +38,12 @@ def main() -> int:
             ok = sha == p["sha256"] and (p.get("tamanho") in (None, len(dados)))
             print(f"{'ok ' if ok else 'ERRO'} {peca['id']} {peca['versao']} {p['plataforma']}: {sha}")
             erros += not ok
+        # as listas de dependências travadas (com o hash de cada pacote) também vêm do release
+        for q in peca.get("requisitos_python", []):
+            sha = hashlib.sha256(baixar(q["url"])).hexdigest()
+            ok = sha == q["sha256"]
+            print(f"{'ok ' if ok else 'ERRO'} {peca['id']} {peca['versao']} requisitos {q['plataforma']} {q['variante']}")
+            erros += not ok
     return 1 if erros else 0
 
 
