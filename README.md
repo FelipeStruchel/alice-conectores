@@ -24,7 +24,7 @@ versão e sha256 fixos: quem troca um arquivo no caminho não consegue instalar 
 | --- | --- | --- |
 | `busca` | release do [alice-busca](https://github.com/FelipeStruchel/alice-busca) | Qwen3-Embedding e bge-reranker-v2-m3, na placa de vídeo, no chip da Apple ou no processador |
 | `grafo` | `pecas/grafo/fonte.json` | Neo4j Community 5.26 e o Java 21 do catálogo, sem Docker; senha gerada pela Alice e guardada no cofre |
-| `navegador` | release do [alice-navegador](https://github.com/FelipeStruchel/alice-navegador) | O gateway MCP; usa o Chrome que já está no computador |
+| `navegador` | release do [alice-navegador](https://github.com/FelipeStruchel/alice-navegador) | O gateway MCP; usa o Chrome que já está no computador, ou o Edge |
 | `whatsapp` | release `whatsapp-v*` do [alice](https://github.com/FelipeStruchel/alice) (pasta `whatsapp/`) | O worker do WhatsApp com o Baileys, sem navegador; um pacote para todos os sistemas |
 
 Para publicar uma versão nova de uma peça: faça a tag no repositório dela, copie o `peca.json` do release para
