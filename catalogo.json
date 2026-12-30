@@ -1,0 +1,452 @@
+{
+  "conectores": [],
+  "formato": 1,
+  "gerado_em": "2026-12-30T13:20:56Z",
+  "pecas": [
+    {
+      "alice_minima": "0.1.0",
+      "baixar": [
+        {
+          "arquivos": [
+            {
+              "caminho": "config.json",
+              "sha256": "b5bf1f51fc45be473a54718cef92448d90a1be001bf9b9a44b8c7f10a19feaa9",
+              "tamanho": 727
+            },
+            {
+              "caminho": "merges.txt",
+              "sha256": "8831e4f1a044471340f7c0a83d7bd71306a5b867e95fd870f74d0c5308a904d5",
+              "tamanho": 1671853
+            },
+            {
+              "caminho": "model.safetensors",
+              "sha256": "0437e45c94563b09e13cb7a64478fc406947a93cb34a7e05870fc8dcd48e23fd",
+              "tamanho": 1191586416
+            },
+            {
+              "caminho": "tokenizer.json",
+              "sha256": "def76fb086971c7867b829c23a26261e38d9d74e02139253b38aeb9df8b4b50a",
+              "tamanho": 11423705
+            },
+            {
+              "caminho": "tokenizer_config.json",
+              "sha256": "253153d0738ceb4c668d2eff957714dd2bea0b56de772a9fdccd96cbf517e6a0",
+              "tamanho": 9706
+            },
+            {
+              "caminho": "vocab.json",
+              "sha256": "ca10d7e9fb3ed18575dd1e277a2579c16d108e32f27439684afa0e10b1440910",
+              "tamanho": 2776833
+            }
+          ],
+          "nome": "Qwen3-Embedding-0.6B",
+          "origem": "huggingface",
+          "repo": "Qwen/Qwen3-Embedding-0.6B",
+          "revisao": "97b0c614be4d77ee51c0cef4e5f07c00f9eb65b3"
+        },
+        {
+          "arquivos": [
+            {
+              "caminho": "config.json",
+              "sha256": "13dcd6c31d9fec9d1d8e158702072f62d7fa7d312a64b9fe057bec9a08cfe41a",
+              "tamanho": 795
+            },
+            {
+              "caminho": "model.safetensors",
+              "sha256": "d9e3e081faff1eefb84019509b2f5558fd74c1a05a2c7db22f74174fcedb5286",
+              "tamanho": 2271071852
+            },
+            {
+              "caminho": "sentencepiece.bpe.model",
+              "sha256": "cfc8146abe2a0488e9e2a0c56de7952f7c11ab059eca145a0a727afce0db2865",
+              "tamanho": 5069051
+            },
+            {
+              "caminho": "special_tokens_map.json",
+              "sha256": "8c785abebea9ae3257b61681b4e6fd8365ceafde980c21970d001e834cf10835",
+              "tamanho": 964
+            },
+            {
+              "caminho": "tokenizer.json",
+              "sha256": "69564b696052886ed0ac63fa393e928384e0f8caada38c1f4864a9bfbf379c15",
+              "tamanho": 17098273
+            },
+            {
+              "caminho": "tokenizer_config.json",
+              "sha256": "7e4c1cc848840aeccdd763458c18dd525eb0f795c992e00ebe9c28554e7db2d4",
+              "tamanho": 1173
+            }
+          ],
+          "nome": "bge-reranker-v2-m3",
+          "origem": "huggingface",
+          "repo": "BAAI/bge-reranker-v2-m3",
+          "revisao": "953dc6f6f85a1b2dbfca4c34a2796e7dde08d41e"
+        }
+      ],
+      "config": {
+        "onde": {
+          "opcoes": [
+            "auto",
+            "placa",
+            "processador"
+          ],
+          "padrao": "auto"
+        }
+      },
+      "contrato": "alice.busca/1",
+      "descricao": "Acha lembranças pelo sentido, não só pelas palavras. Roda na placa de vídeo, no chip da Apple ou no processador; nada sai do computador.",
+      "espera_segundos": 180,
+      "execucao": {
+        "ambiente": {
+          "HF_HUB_OFFLINE": "1",
+          "TOKENIZERS_PARALLELISM": "false",
+          "TRANSFORMERS_OFFLINE": "1"
+        },
+        "comando": [
+          "{python}",
+          "-m",
+          "alice_busca",
+          "--porta",
+          "{porta}",
+          "--token-arquivo",
+          "{token_arquivo}",
+          "--embedding",
+          "{modelo.Qwen3-Embedding-0.6B}",
+          "--rerank",
+          "{modelo.bge-reranker-v2-m3}",
+          "--onde",
+          "{config.onde}"
+        ]
+      },
+      "fonte": "github.com/FelipeStruchel/alice-busca",
+      "id": "busca",
+      "pacotes": [
+        {
+          "plataforma": "todas",
+          "sha256": "6fc0fdb0f1fc6dce5f9866fa575584bd63203615df1979c4c930595142d1e774",
+          "url": "https://github.com/FelipeStruchel/alice-busca/releases/download/v1.0.0/alice_busca-1.0.0-py3-none-any.whl"
+        }
+      ],
+      "portas": {
+        "porta": 8765
+      },
+      "requisitos": {
+        "disco_gb": 4,
+        "placa": "opcional"
+      },
+      "requisitos_python": [
+        {
+          "plataforma": "darwin-arm64",
+          "sha256": "1e1dd379a1a7526ae8b9a0ab4dfa15ab4f7c8f9354ca1229000979b90a1111fb",
+          "url": "https://github.com/FelipeStruchel/alice-busca/releases/download/v1.0.0/requisitos-darwin-arm64-placa.txt",
+          "variante": "placa"
+        },
+        {
+          "plataforma": "darwin-arm64",
+          "sha256": "1e1dd379a1a7526ae8b9a0ab4dfa15ab4f7c8f9354ca1229000979b90a1111fb",
+          "url": "https://github.com/FelipeStruchel/alice-busca/releases/download/v1.0.0/requisitos-darwin-arm64-processador.txt",
+          "variante": "processador"
+        },
+        {
+          "plataforma": "linux-arm64",
+          "sha256": "0b23d23dc19a54f7e6e28ecf4476064cd230b7cc4ecc5f95ffba9ec910fde8c0",
+          "url": "https://github.com/FelipeStruchel/alice-busca/releases/download/v1.0.0/requisitos-linux-arm64-processador.txt",
+          "variante": "processador"
+        },
+        {
+          "plataforma": "linux-x64",
+          "sha256": "f532501b38942a23a9c9996a174f5dc5b7f0039098b33acc55bd6205ec7dac8b",
+          "url": "https://github.com/FelipeStruchel/alice-busca/releases/download/v1.0.0/requisitos-linux-x64-placa.txt",
+          "variante": "placa"
+        },
+        {
+          "plataforma": "linux-x64",
+          "sha256": "0b23d23dc19a54f7e6e28ecf4476064cd230b7cc4ecc5f95ffba9ec910fde8c0",
+          "url": "https://github.com/FelipeStruchel/alice-busca/releases/download/v1.0.0/requisitos-linux-x64-processador.txt",
+          "variante": "processador"
+        },
+        {
+          "plataforma": "win-x64",
+          "sha256": "1d196b87ef2dae443f73815d7d73ccf6b3f7bdcb58dee81fca7d450f168357b2",
+          "url": "https://github.com/FelipeStruchel/alice-busca/releases/download/v1.0.0/requisitos-win-x64-placa.txt",
+          "variante": "placa"
+        },
+        {
+          "plataforma": "win-x64",
+          "sha256": "7b66662845b7e83e6d1f7ebd87ad2539e54d4c4dd6fcbcdd4822222adead4874",
+          "url": "https://github.com/FelipeStruchel/alice-busca/releases/download/v1.0.0/requisitos-win-x64-processador.txt",
+          "variante": "processador"
+        }
+      ],
+      "runtime": {
+        "tipo": "python",
+        "versao": "3.13"
+      },
+      "saude": {
+        "http": "/saude"
+      },
+      "titulo": "Busca por sentido",
+      "versao": "1.0.0"
+    },
+    {
+      "alice_minima": "0.1.0",
+      "arquivos": [
+        {
+          "caminho": "{dados}/conf/neo4j.conf",
+          "conteudo": "# Escrito pela Alice a cada vez que o grafo sobe. Mudanças aqui somem.\nserver.directories.data={dados}/data\nserver.directories.logs={dados}/logs\nserver.directories.run={dados}/run\nserver.directories.import={dados}/import\nserver.default_listen_address=127.0.0.1\nserver.bolt.listen_address=127.0.0.1:{porta.bolt}\nserver.http.listen_address=127.0.0.1:{porta}\nserver.https.enabled=false\nserver.memory.heap.initial_size=256m\nserver.memory.heap.max_size=1g\nserver.memory.pagecache.size=256m\ndbms.usage_report.enabled=false\ndbms.security.auth_enabled=true\n"
+        }
+      ],
+      "contrato": "alice.grafo/1",
+      "descricao": "Guarda o que vale agora e o que valia antes. O banco roda neste computador; cada conversa passa pelo Gemini na nuvem para virar fatos.",
+      "espera_segundos": 120,
+      "execucao": {
+        "ambiente": {
+          "JAVA_HOME": "{java_home}",
+          "NEO4J_CONF": "{dados}/conf",
+          "NEO4J_HOME": "{pasta}"
+        },
+        "comando": [
+          "{java}",
+          "-cp",
+          "{pasta}/lib/*",
+          "org.neo4j.server.startup.Neo4jBoot",
+          "console"
+        ]
+      },
+      "fonte": "neo4j.com (Neo4j Community Edition, GPLv3)",
+      "id": "grafo",
+      "pacotes": [
+        {
+          "plataforma": "linux-x64",
+          "raiz": "neo4j-community-5.26.35",
+          "sha256": "974b2233bcfe9e7527dbe9aa2e4e5bb648f84156af55d8e986b946dcbb07822b",
+          "tamanho": 139818853,
+          "url": "https://dist.neo4j.org/neo4j-community-5.26.35-unix.tar.gz"
+        },
+        {
+          "plataforma": "linux-arm64",
+          "raiz": "neo4j-community-5.26.35",
+          "sha256": "974b2233bcfe9e7527dbe9aa2e4e5bb648f84156af55d8e986b946dcbb07822b",
+          "tamanho": 139818853,
+          "url": "https://dist.neo4j.org/neo4j-community-5.26.35-unix.tar.gz"
+        },
+        {
+          "plataforma": "darwin-x64",
+          "raiz": "neo4j-community-5.26.35",
+          "sha256": "974b2233bcfe9e7527dbe9aa2e4e5bb648f84156af55d8e986b946dcbb07822b",
+          "tamanho": 139818853,
+          "url": "https://dist.neo4j.org/neo4j-community-5.26.35-unix.tar.gz"
+        },
+        {
+          "plataforma": "darwin-arm64",
+          "raiz": "neo4j-community-5.26.35",
+          "sha256": "974b2233bcfe9e7527dbe9aa2e4e5bb648f84156af55d8e986b946dcbb07822b",
+          "tamanho": 139818853,
+          "url": "https://dist.neo4j.org/neo4j-community-5.26.35-unix.tar.gz"
+        },
+        {
+          "plataforma": "win-x64",
+          "raiz": "neo4j-community-5.26.35",
+          "sha256": "7ccdce8ea5ff70e424afc33f9595180d4d6853c54dd1d38ff11e4479a114d867",
+          "tamanho": 140213903,
+          "url": "https://dist.neo4j.org/neo4j-community-5.26.35-windows.zip"
+        }
+      ],
+      "portas": {
+        "bolt": 7687,
+        "porta": 7474
+      },
+      "primeira_vez": [
+        [
+          "{java}",
+          "-cp",
+          "{pasta}/lib/*",
+          "org.neo4j.server.startup.Neo4jAdminBoot",
+          "dbms",
+          "set-initial-password",
+          "{segredo.senha}"
+        ]
+      ],
+      "requisitos": {
+        "disco_gb": 1,
+        "placa": "nao"
+      },
+      "runtime": {
+        "tipo": "java",
+        "versao": "21"
+      },
+      "saude": {
+        "http": "/",
+        "token": false
+      },
+      "segredos": [
+        "senha"
+      ],
+      "titulo": "Memória em grafo",
+      "versao": "5.26.35"
+    },
+    {
+      "alice_minima": "0.1.0",
+      "config": {
+        "navegador": {
+          "padrao": "chrome"
+        }
+      },
+      "contrato": "alice.navegador/1",
+      "descricao": "Deixa a Alice usar sites por você, num Chrome com perfil próprio, com o seu sim antes do que importa. Usa o Chrome que você já tem.",
+      "espera_segundos": 30,
+      "execucao": {
+        "ambiente": {
+          "ALICE_NAV_CONFIG": "{dados}",
+          "ALICE_NAV_CONTROLE": "{porta.controle}",
+          "ALICE_NAV_MCP_HTTP": "{porta.mcp}",
+          "ALICE_NAV_NAVEGADOR": "{config.navegador}",
+          "ALICE_NAV_PERFIL": "{dados}/perfil",
+          "ALICE_NAV_PORTA": "{porta}"
+        },
+        "comando": [
+          "{node}",
+          "{pasta}/src/servidor.ts",
+          "--http"
+        ]
+      },
+      "fonte": "github.com/FelipeStruchel/alice-navegador",
+      "id": "navegador",
+      "pacotes": [
+        {
+          "plataforma": "todas",
+          "raiz": "alice-navegador-1.2.0",
+          "sha256": "a7eb0e78bbfc61a0686355e2b74f582256b7872b5e58eb045b4b521ecceaa6cd",
+          "tamanho": 60538,
+          "url": "https://github.com/FelipeStruchel/alice-navegador/releases/download/v1.2.0/alice-navegador-1.2.0.tar.gz"
+        }
+      ],
+      "portas": {
+        "controle": 7421,
+        "mcp": 7422,
+        "porta": 9333
+      },
+      "preparar": [
+        [
+          "{npm}",
+          "ci",
+          "--omit=dev",
+          "--ignore-scripts",
+          "--no-audit",
+          "--no-fund"
+        ]
+      ],
+      "runtime": {
+        "tipo": "node",
+        "versao": "24"
+      },
+      "saude": {
+        "porta": "controle",
+        "tcp": true
+      },
+      "sob_demanda": true,
+      "titulo": "Navegador da Alice",
+      "versao": "1.2.0"
+    },
+    {
+      "alice_minima": "0.1.0",
+      "config": {
+        "aparelho": {
+          "padrao": "Alice · PC de casa"
+        },
+        "numero": {
+          "padrao": ""
+        }
+      },
+      "contrato": "alice.whatsapp/1",
+      "descricao": "Liga a Alice ao seu WhatsApp como mais um aparelho vinculado. Ela lê só as conversas que você ligar, e nada sai em seu nome sem o seu sim.",
+      "espera_segundos": 60,
+      "execucao": {
+        "ambiente": {
+          "ALICE_WHATSAPP_APARELHO": "{config.aparelho}",
+          "ALICE_WHATSAPP_NUMERO": "{config.numero}",
+          "ALICE_WHATSAPP_PORTA": "{porta}",
+          "ALICE_WHATSAPP_TOKEN": "{token_arquivo}"
+        },
+        "comando": [
+          "{node}",
+          "{pasta}/index.js"
+        ]
+      },
+      "fonte": "github.com/FelipeStruchel/alice",
+      "id": "whatsapp",
+      "pacotes": [
+        {
+          "plataforma": "todas",
+          "raiz": "alice-whatsapp-0.2.0",
+          "sha256": "c501f2e154ee48e01e6a8644c326fa8418f1662280b2624da97ee57c74505573",
+          "tamanho": 19344,
+          "url": "https://github.com/FelipeStruchel/alice/releases/download/whatsapp-v0.2.0/alice-whatsapp-0.2.0.tar.gz"
+        }
+      ],
+      "portas": {
+        "porta": 8767
+      },
+      "preparar": [
+        [
+          "{npm}",
+          "ci",
+          "--omit=dev",
+          "--ignore-scripts",
+          "--no-audit",
+          "--no-fund"
+        ]
+      ],
+      "runtime": {
+        "tipo": "node",
+        "versao": "24"
+      },
+      "saude": {
+        "http": "/saude"
+      },
+      "sob_demanda": true,
+      "titulo": "WhatsApp da Alice",
+      "versao": "0.2.0"
+    }
+  ],
+  "runtimes": {
+    "java": [
+      {
+        "plataforma": "linux-x64",
+        "raiz": "jdk-21.0.13+9-jre",
+        "sha256": "a535a1df9c6284d9618872984e026ae0352d1f7e9e0605425c0e6114f47351dd",
+        "tamanho": 52181297,
+        "url": "https://github.com/adoptium/temurin21-binaries/releases/download/jdk-21.0.13%2B9/OpenJDK21U-jre_x64_linux_hotspot_21.0.13_9.tar.gz",
+        "versao": "21.0.13+9"
+      },
+      {
+        "plataforma": "linux-arm64",
+        "raiz": "jdk-21.0.13+9-jre",
+        "sha256": "b1734db7ade49c3f6acc6ae06233b8c2dd90e3e2f00f67000ae1c972aaa64d8c",
+        "url": "https://github.com/adoptium/temurin21-binaries/releases/download/jdk-21.0.13%2B9/OpenJDK21U-jre_aarch64_linux_hotspot_21.0.13_9.tar.gz",
+        "versao": "21.0.13+9"
+      },
+      {
+        "plataforma": "darwin-x64",
+        "raiz": "jdk-21.0.13+9-jre/Contents/Home",
+        "sha256": "c909674b1c10c261b9a3fb7e9c0efebd303e33f88a4fe84be7135b5e2d711f89",
+        "url": "https://github.com/adoptium/temurin21-binaries/releases/download/jdk-21.0.13%2B9/OpenJDK21U-jre_x64_mac_hotspot_21.0.13_9.tar.gz",
+        "versao": "21.0.13+9"
+      },
+      {
+        "plataforma": "darwin-arm64",
+        "raiz": "jdk-21.0.13+9-jre/Contents/Home",
+        "sha256": "225bab0a09491ef06835488cd942f5d2befa9a0410a2484f0c8bbcf7506ec09a",
+        "url": "https://github.com/adoptium/temurin21-binaries/releases/download/jdk-21.0.13%2B9/OpenJDK21U-jre_aarch64_mac_hotspot_21.0.13_9.tar.gz",
+        "versao": "21.0.13+9"
+      },
+      {
+        "plataforma": "win-x64",
+        "raiz": "jdk-21.0.13+9-jre",
+        "sha256": "2332c0b4cff6bed722da3567c91d5e47568bcba863fa4945d0a8d6fc76158628",
+        "url": "https://github.com/adoptium/temurin21-binaries/releases/download/jdk-21.0.13%2B9/OpenJDK21U-jre_x64_windows_hotspot_21.0.13_9.zip",
+        "versao": "21.0.13+9"
+      }
+    ]
+  }
+}
