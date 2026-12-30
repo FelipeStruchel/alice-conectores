@@ -3,7 +3,8 @@ name: Catálogo
 # Em todo PR: cada manifesto confere (alice-catalogo montar, com o validador do próprio núcleo), os hashes do
 # grafo batem com os pacotes da Neo4j, e o grafo instala e sobe numa máquina limpa nos três sistemas, pelo
 # instalador da Alice, a partir de uma cópia deste catálogo assinada com uma chave descartável.
-# Na main: monta e assina o catalogo.json com a chave do catálogo (segredo ALICE_CATALOGO_CHAVE_PRIVADA).
+# Na main: monta e assina o catalogo.json com a chave do catálogo (segredo ALICE_CATALOGO_CHAVE_PRIVADA), publica no
+# branch "catalogo" (a main é protegida e recusa o robô) e confere que o endereço público serve o que foi assinado.
 
 on:
   pull_request:
@@ -17,7 +18,7 @@ permissions:
 
 concurrency:
   group: catalogo-${{ github.ref }}
-  cancel-in-progress: true
+  cancel-in-progress: ${{ github.event_name == 'pull_request' }} # uma publicação nunca para no meio
 
 env:
   # O núcleo da Alice que valida e instala.
@@ -41,10 +42,14 @@ jobs:
         run: python ferramentas/conferir_pacotes.py
       - name: Montar (sem assinar)
         run: alice-catalogo montar .
+      - name: Publicação do catálogo (num repositório de mentira com a main protegida)
+        run: bash ferramentas/testar_publicar.sh
 
   grafo:
     name: grafo numa máquina limpa (${{ matrix.os }})
     needs: conferir
+    # A proteção da main já exige este teste no PR, com a main em dia: repetir depois do merge só atrasaria.
+    if: github.event_name != 'push'
     runs-on: ${{ matrix.os }}
     timeout-minutes: 30
     strategy:
@@ -76,11 +81,11 @@ jobs:
           if ($LASTEXITCODE -ne 0) { throw "a conferência do grafo falhou" }
 
   assinar:
-    name: montar e assinar
+    name: montar, assinar e publicar
     if: github.event_name == 'push' && github.ref == 'refs/heads/main'
-    needs: [conferir, grafo]
+    needs: conferir
     runs-on: ubuntu-latest
-    timeout-minutes: 10
+    timeout-minutes: 20
     permissions:
       contents: write
     steps:
@@ -90,19 +95,20 @@ jobs:
           python-version: "3.13"
       - name: Núcleo da Alice
         run: python -m pip install "alice @ https://github.com/FelipeStruchel/alice/archive/$ALICE_REF.tar.gz"
+      - name: Trazer o catálogo publicado (sem mudança, a data e a assinatura ficam)
+        run: bash ferramentas/publicar.sh trazer
       - name: Montar e assinar
         env:
           ALICE_CATALOGO_CHAVE_PRIVADA: ${{ secrets.ALICE_CATALOGO_CHAVE_PRIVADA }}
         run: |
           if [ -z "$ALICE_CATALOGO_CHAVE_PRIVADA" ]; then echo "falta o segredo ALICE_CATALOGO_CHAVE_PRIVADA"; exit 1; fi
           alice-catalogo montar .
-          ALICE_CATALOGO_CHAVES=$(python -c "import os; from alice_pecas.catalogo import publica_de; print(publica_de(os.environ['ALICE_CATALOGO_CHAVE_PRIVADA']))") \
-            alice-catalogo conferir .
-      - name: Publicar na main
+          # Só com as chaves que vêm no núcleo: se o segredo não for o par delas, nenhuma Alice aceitaria.
+          alice-catalogo conferir .
+      - name: Publicar no branch "catalogo"
         run: |
           git config user.name "alice-catalogo"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
-          git add catalogo.json catalogo.json.sig
-          git diff --cached --quiet && { echo "catálogo sem mudança"; exit 0; }
-          git commit -m "chore(catalogo): montar e assinar [skip ci]"
-          git push
+          bash ferramentas/publicar.sh publicar
+      - name: Conferir no ar
+        run: bash ferramentas/publicar.sh conferir

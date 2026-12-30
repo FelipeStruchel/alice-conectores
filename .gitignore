@@ -1,1 +1,4 @@
 __pycache__/
+# Montado e assinado pelo CI; publicado no branch "catalogo", nunca aqui.
+/catalogo.json
+/catalogo.json.sig
